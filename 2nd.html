@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine? 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
+      background: linear-gradient(135deg, #ffe6f2, #fff0f5, #f8e1e9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #d6336c;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      margin: 20px;
+      text-shadow: 0 0 15px #ffb6c1;
+      animation: float 3s ease-in-out infinite;
+      color: #c2185b;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 80px;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    button {
+      font-size: 2.2rem;
+      padding: 18px 60px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.15s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    #yesBtn {
+      background: #ff4081;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background: #f50057;
+      transform: scale(1.15);
+      box-shadow: 0 12px 30px rgba(245,0,87,0.4);
+    }
+
+    #noBtn {
+      background: #78909c;
+      color: white;
+      position: relative;
+    }
+
+    #noBtn:hover {
+      background: #607d8b;
+    }
+
+    .teddy-container {
+      margin-top: 30px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.6s ease-out;
+    }
+
+    .teddy-container.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    img {
+      max-width: 320px;
+      border-radius: 24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      margin-top: 15px;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2.5rem;
+      pointer-events: none;
+      animation: floatAway 4s forwards;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-15px); }
+    }
+
+    @keyframes floatAway {
+      0%   { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-180px) scale(1.8); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Olakunle Will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes!! 🥰</button>
+    <button id="noBtn">No 😔</button>
+  </div>
+
+  <div class="teddy-container" id="teddy">
+    <h2 style="font-size: 2.6rem; margin: 10px;">YAYYYYY!!! 🎉💕</h2>
+    <img src="5b7a8169-57b9-4b96-8f5d-a496bbfeeaaa.jpg" 
+         alt="cute teddy bear with flowers"
+         max width="200px">
+
+        
+    
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const teddy = document.getElementById('teddy');
+
+    // Yes → celebration!
+    yesBtn.addEventListener('click', () => {
+      teddy.classList.add('show');
+      createHearts(30);
+      yesBtn.disabled = true;
+      noBtn.style.display = 'none';
+    });
+
+    // No → runs away or gets chased
+    noBtn.addEventListener('mouseover', (e) => {
+      const btn = e.target;
+      const maxX = window.innerWidth - btn.offsetWidth - 40;
+      const maxY = window.innerHeight - btn.offsetHeight - 40;
+
+      let newX = Math.random() * maxX;
+      let newY = Math.random() * maxY;
+
+      // Try to keep it on screen and not too close to edges
+      newX = Math.max(40, Math.min(newX, maxX));
+      newY = Math.max(100, Math.min(newY, maxY - 100));
+
+      btn.style.position = 'fixed';
+      btn.style.left = newX + 'px';
+      btn.style.top  = newY + 'px';
+    });
+
+    noBtn.addEventListener('click', () => {
+      alert("No wayyy 😭 You HAVE to say YES 💖 Try again\~");
+      // You can also make it run away even more dramatically here if you want
+    });
+    function createHearts(count) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerText = ['💖','💕','💗','💞','✨'][Math.floor(Math.random()*5)];
+        
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = Math.random() * 60 + 'vh';
+        heart.style.fontSize = (Math.random() * 1.2 + 1.8) + 'rem';
+        heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        
+        document.body.appendChild(heart);
+        
+        setTimeout(() => heart.remove(), 4500);
+      }
+    }
+  </script>
+
+</body>
+</html>
